@@ -1,3 +1,4 @@
+
 #ifndef DATA_LOADER_H
 #define DATA_LOADER_H
 
@@ -9,10 +10,12 @@ using namespace std;
 
 class DataLoader
 {
+    public:
+
+    static const int MaxRows = 303;
+    static const int MaxColumns = 14;
+
     private:
-    
-    static const int MaxRows = 303; 
-    static const int MaxColumns = 14; 
 
     string Headers[MaxColumns];
     string Columns[MaxColumns][MaxRows];
@@ -26,6 +29,21 @@ class DataLoader
 
     bool loadcsv(const string& filename);
     void displaydata();
+
+    string (*getData())[MaxRows]
+    {
+        return Columns;
+    }
+
+    int getRowCount()
+    {
+        return RowCount;
+    }
+
+    int getColumnCount()
+    {
+        return ColumnCount;
+    }
 
 };
 
